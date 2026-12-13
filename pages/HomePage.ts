@@ -7,4 +7,8 @@ export class HomePage{
  async selectProduct(productName: string){
      await this.page.getByRole('link', { name: 'Samsung galaxy s6' }).click();
  }
+ async verifyLogoutSuccess(){
+    await this.page.getByRole('link', { name: 'Log out' }).isVisible();
+    await this.page.getByRole('link', { name: 'Log out' }).click();
+ }
 }
